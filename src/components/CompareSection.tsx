@@ -18,11 +18,16 @@ const SCORE_METRICS: { key: keyof BenchmarkScores; label: string }[] = [
   { key: 'liveCode', label: 'LiveCodeBench' },
 ];
 
-function winnerId(models: LLMModel[], pick: (m: LLMModel) => number): string | null {
+function winnerId(
+  models: LLMModel[],
+  pick: (m: LLMModel) => number,
+  mode: 'max' | 'min' = 'max',
+): string | null {
   if (models.length < 2) return null;
   let best = models[0];
   for (const m of models.slice(1)) {
-    if (pick(m) > pick(best)) best = m;
+    const isBetter = mode === 'max' ? pick(m) > pick(best) : pick(m) < pick(best);
+    if (isBetter) best = m;
   }
   return best.id;
 }
@@ -95,11 +100,11 @@ export function CompareSection({
     [pinnedModels],
   );
   const ttftWinner = useMemo(
-    () => winnerId(pinnedModels, (m) => m.ttftSec),
+    () => winnerId(pinnedModels, (m) => m.ttftSec, 'min'),
     [pinnedModels],
   );
   const priceWinner = useMemo(
-    () => winnerId(pinnedModels, (m) => m.blendedPricePerM),
+    () => winnerId(pinnedModels, (m) => m.blendedPricePerM, 'min'),
     [pinnedModels],
   );
 
