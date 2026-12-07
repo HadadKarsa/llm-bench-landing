@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Hero } from './components/Hero';
 import { Leaderboard } from './components/Leaderboard';
 import { Navbar } from './components/Navbar';
-import { SectionPlaceholder } from './components/SectionPlaceholder';
-import { MODELS } from './data/models';
+import { CompareSection } from './components/CompareSection';
+import { MethodologySection } from './components/MethodologySection';
+import { Footer } from './components/Footer';
 
 const MAX_COMPARE_MODELS = 3;
 
@@ -24,9 +25,7 @@ export function App() {
     });
   };
 
-  const selectedNames = MODELS.filter((m) => selectedCompareIds.includes(m.id))
-    .map((m) => m.name)
-    .join(', ');
+  const handleClearAll = () => setSelectedCompareIds([]);
 
   return (
     <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--ink-primary)]">
@@ -41,21 +40,17 @@ export function App() {
           maxCompare={MAX_COMPARE_MODELS}
         />
 
-        <SectionPlaceholder
-          id="compare"
-          indexLabel="02 / Model Comparison"
-          title="Side-by-Side Comparison Matrix"
-          description="Upcoming section: compare up to 3 pinned models across accuracy categories, output speed, TTFT, context window, and cost-efficiency trade-offs."
-          meta={`Currently pinned (${selectedCompareIds.length}/${MAX_COMPARE_MODELS}): ${selectedNames || 'None'}`}
+        <CompareSection
+          selectedCompareIds={selectedCompareIds}
+          onToggleCompare={handleToggleCompare}
+          onClearAll={handleClearAll}
+          maxCompare={MAX_COMPARE_MODELS}
         />
 
-        <SectionPlaceholder
-          id="methodology"
-          indexLabel="03 / Methodology"
-          title="Evaluation Protocol & Composite Weights"
-          description="Upcoming section: transparent breakdown of GPQA Diamond, SWE-bench Verified, MATH-500, and LiveCodeBench weights plus 3:1 blended pricing formula."
-        />
+        <MethodologySection />
       </main>
+
+      <Footer />
     </div>
   );
 }
