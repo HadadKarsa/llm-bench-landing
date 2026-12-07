@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #f7f7f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efefe9;
+  --ink-primary: #111315;
+  --ink-secondary: #4b5260;
+  --ink-muted: #707786;
+  --border-hairline: #e2e4de;
+  --border-strong: #c8cbc2;
+  --accent: #0f766e;
+  --accent-hover: #0d5e58;
+  --accent-soft: #e6f4f1;
+  --amber-ink: #92400e;
+  --amber-soft: #fef3c7;
+  --open-ink: #1d4ed8;
+  --open-soft: #eff6ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle dot grid strictly for hero telemetry accent */
+.bg-lab-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
